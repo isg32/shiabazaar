@@ -313,7 +313,7 @@ function IssueForm({ vendorId, onDone }: { vendorId: string; onDone: () => void 
       {error && <p className="text-sm text-error mb-3" data-testid="issue-error">{error}</p>}
       <button
         onClick={() => submit(false)} disabled={saving || lines.length === 0}
-        className="h-9 px-5 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
+        className="h-9 px-5 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
       >
         {saving ? "Saving…" : "Record issue"}
       </button>
@@ -380,7 +380,7 @@ function PaymentForm({ vendorId, onDone }: { vendorId: string; onDone: () => voi
       {error && <p className="text-sm text-error mb-3">{error}</p>}
       <button
         onClick={submit} disabled={saving}
-        className="h-9 px-5 bg-success text-white text-sm font-medium rounded-md hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="h-9 px-5 bg-success text-on-primary text-sm font-medium rounded-md hover:opacity-90 transition-opacity disabled:opacity-50"
       >
         {saving ? "Saving…" : "Record payment"}
       </button>
@@ -451,7 +451,7 @@ function DetailsForm({ vendor, onDone }: { vendor: Vendor; onDone: () => void })
       {error && <p className="text-sm text-error mb-3">{error}</p>}
       <button
         onClick={submit} disabled={saving}
-        className="h-9 px-5 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
+        className="h-9 px-5 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
       >
         {saving ? "Saving…" : "Save details"}
       </button>

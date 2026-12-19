@@ -243,7 +243,7 @@ export default function DeskInventory() {
                               </label>
                               <button
                                 onClick={submit} disabled={saving || value === ""}
-                                className="h-8 px-4 bg-primary text-white text-xs font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
+                                className="h-8 px-4 bg-primary text-on-primary text-xs font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
                               >
                                 {saving ? "Saving…" : "Save"}
                               </button>

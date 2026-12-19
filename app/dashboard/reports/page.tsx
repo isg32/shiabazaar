@@ -8,7 +8,7 @@ import { REPORTS, REPORT_GROUPS } from "@/lib/bi/reports";
 import { categoryOptions } from "@/lib/bi/categories";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Reports" };
+export const metadata: Metadata = { title: "Business Dashboard — Reports" };
 
 export default async function ReportLibrary({ searchParams }: { searchParams: Promise<SearchParams> }) {
   await requireDashboardPage();

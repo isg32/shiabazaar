@@ -118,7 +118,7 @@ export default function AdminImages() {
         <button
           onClick={() => fileRef.current?.click()}
           disabled={uploading}
-          className="h-9 px-4 bg-primary text-white text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors disabled:opacity-60"
+          className="h-9 px-4 bg-primary text-on-primary text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors disabled:opacity-60"
         >
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
           {uploading ? "Uploading…" : "Upload"}
@@ -171,7 +171,7 @@ export default function AdminImages() {
                 <Image src={img.secure_url} alt={nameOf(img.public_id)} fill className="object-cover" sizes="150px" />
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                   <button onClick={() => copyUrl(img.public_id, img.secure_url)}
-                    className="w-7 h-7 flex items-center justify-center rounded bg-white/10 text-white hover:bg-white/20 transition-colors" title="Copy URL">
+                    className="w-7 h-7 flex items-center justify-center rounded bg-white/10 text-on-primary hover:bg-white/20 transition-colors" title="Copy URL">
                     {copied === img.public_id ? <Check size={12} /> : <Copy size={12} />}
                   </button>
                   <button onClick={() => deleteAsset(img.public_id)} disabled={deleting === img.public_id}

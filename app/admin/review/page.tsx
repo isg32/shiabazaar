@@ -111,7 +111,7 @@ export default function FixList() {
             {counts ? <>Products disapproved in review · {counts.rejected} to fix · {counts.approved} approved · {counts.pending} not reviewed yet (of {total})</> : "Loading…"}
           </p>
         </div>
-        <Link prefetch={false} href="/desk/review" className="h-9 px-4 bg-primary text-white text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors">
+        <Link prefetch={false} href="/desk/review" className="h-9 px-4 bg-primary text-on-primary text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors">
           <Layers size={14} /> Review products
         </Link>
       </div>
@@ -166,7 +166,7 @@ function FixCard({ r, busy, onReplace, onFixed }: { r: Row; busy: boolean; onRep
         {r.images[0]
           ? <Image src={r.images[0].url} alt={r.title} fill sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
           : <span className="flex flex-col items-center gap-1 text-on-dark-soft text-xs"><ImageOff size={24} />No image</span>}
-        {busy && <span className="absolute inset-0 bg-black/60 flex items-center justify-center"><Loader2 size={24} className="animate-spin text-white" /></span>}
+        {busy && <span className="absolute inset-0 bg-black/60 flex items-center justify-center"><Loader2 size={24} className="animate-spin text-on-primary" /></span>}
       </button>
       <input ref={fileRef} type="file" accept="image/*" className="hidden"
         onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onReplace(f); }} />
@@ -180,7 +180,7 @@ function FixCard({ r, busy, onReplace, onFixed }: { r: Row; busy: boolean; onRep
         </div>
         <div className="mt-auto flex flex-col gap-2">
           <button onClick={() => fileRef.current?.click()} disabled={busy}
-            className="h-11 flex items-center justify-center gap-2 text-sm font-medium rounded-md bg-primary text-white hover:bg-primary-active transition-colors disabled:opacity-50">
+            className="h-11 flex items-center justify-center gap-2 text-sm font-medium rounded-md bg-primary text-on-primary hover:bg-primary-active transition-colors disabled:opacity-50">
             <Camera size={15} /> {r.images[0] ? "Replace image" : "Add image"}
           </button>
           <div className="grid grid-cols-2 gap-2">
@@ -206,7 +206,7 @@ function CoverReviewCard({ r, busy, onReviewed, onReject }: { r: Row; busy: bool
         {r.images[0]
           ? <Image src={r.images[0].url} alt={r.title} fill sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
           : <span className="flex flex-col items-center gap-1 text-on-dark-soft text-xs"><ImageOff size={24} />No image</span>}
-        {busy && <span className="absolute inset-0 bg-black/60 flex items-center justify-center"><Loader2 size={24} className="animate-spin text-white" /></span>}
+        {busy && <span className="absolute inset-0 bg-black/60 flex items-center justify-center"><Loader2 size={24} className="animate-spin text-on-primary" /></span>}
       </div>
       <div className="p-3 flex flex-col gap-3 flex-1">
         <div className="min-w-0">
@@ -215,7 +215,7 @@ function CoverReviewCard({ r, busy, onReviewed, onReject }: { r: Row; busy: bool
         </div>
         <div className="grid grid-cols-2 gap-2">
           <button onClick={onReviewed} disabled={busy}
-            className="h-10 flex items-center justify-center gap-1.5 text-xs font-medium rounded-md bg-primary text-white hover:bg-primary-active transition-colors disabled:opacity-50">
+            className="h-10 flex items-center justify-center gap-1.5 text-xs font-medium rounded-md bg-primary text-on-primary hover:bg-primary-active transition-colors disabled:opacity-50">
             <CheckCircle2 size={13} /> Looks good
           </button>
           <button onClick={onReject} disabled={busy}

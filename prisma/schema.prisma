@@ -45,7 +45,7 @@ enum SalesChannel {
 
 // Who the buyer was — independent of `channel` (which is purely Website vs
 // Physical Store). Today online orders are always `individual`; vendor/school
-// transactions are always recorded offline via the clerk desk.
+// transactions are always recorded offline via the Sales Desk.
 enum BuyerType {
   individual
   vendor
@@ -210,7 +210,7 @@ model Order {
   id                 String       @id @default(cuid())
   userId             String? // null = guest
   addressId          String?
-  channel            SalesChannel @default(online) // online = storefront; offline = clerk desk (walk-in, school, or vendor)
+  channel            SalesChannel @default(online) // online = storefront; offline = Sales Desk (walk-in, school, or vendor)
   buyerType          BuyerType    @default(individual) // who bought — independent of channel
   paymentMethod      String? // offline only: cash | upi | card | bank_transfer | cheque | split
   schoolId           String? // set when buyerType = school
@@ -537,7 +537,7 @@ model Popup {
   @@map("popups")
 }
 
-// ── School Book-Credit (clerk desk) ──────────────────
+// ── School Book-Credit (Sales Desk) ──────────────────
 
 model School {
   id               String   @id @default(cuid())
@@ -582,7 +582,7 @@ model SchoolPayment {
   @@map("school_payments")
 }
 
-// ── Vendor Book-Credit (clerk desk) ───────────────────
+// ── Vendor Book-Credit (Sales Desk) ───────────────────
 // Mirrors School exactly — a second, independent credit-based buyer type.
 
 model Vendor {

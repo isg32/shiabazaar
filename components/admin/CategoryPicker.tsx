@@ -108,7 +108,7 @@ export function CategoryPicker({
               onClick={() => toggle(node.id)}
               className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
                 selected.has(node.id)
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-primary"
                   : "bg-white/10 text-on-dark-soft hover:bg-white/15"
               }`}
             >

@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { signOut as authSignOut } from "@/lib/auth/session";
 import DashboardShell, { type NavGroup } from "@/components/layout/DashboardShell";
+import type { PanelTheme } from "@/lib/panel-theme-shared";
 
 const groups: NavGroup[] = [
   { label: null, items: [{ href: "/dashboard", label: "Overview", Icon: LayoutDashboard }] },
@@ -58,7 +59,7 @@ const groups: NavGroup[] = [
   },
 ];
 
-export default function DashboardAreaShell({ children }: { children: React.ReactNode }) {
+export default function DashboardAreaShell({ children, theme }: { children: React.ReactNode; theme: PanelTheme }) {
   const router = useRouter();
 
   async function signOut() {
@@ -67,7 +68,7 @@ export default function DashboardAreaShell({ children }: { children: React.React
   }
 
   return (
-    <DashboardShell groups={groups} badge="Dashboard" activeBase="/dashboard" onSignOut={signOut}>
+    <DashboardShell groups={groups} badge="Business Dashboard" activeBase="/dashboard" onSignOut={signOut} theme={theme}>
       {children}
     </DashboardShell>
   );

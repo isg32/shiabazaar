@@ -12,7 +12,7 @@ import { inr } from "@/lib/bi/format";
 import type { Col, Row } from "@/lib/bi/export";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Report" };
+export const metadata: Metadata = { title: "Business Dashboard — Report" };
 
 const LIMIT = 500;
 

@@ -122,7 +122,7 @@ export const REPORTS: ReportDef[] = [
     id: "sales-by-buyer", title: "Sales by buyer type", group: "Sales", description: "Individual vs school vs vendor.",
     build: async (f) => ({ cols: SEGMENT_COLS, rows: segmentRows(await facts(f), ["individual", "school", "vendor"], (k) => BUYER_LABEL[k as Buyer], (x) => x.buyer) }),
   },
-  { id: "store-sales", title: "Physical store report", group: "Sales", description: "Daily store sales (all desk entries).", build: (f) => bucketReport(f, "day", { channel: "offline" }) },
+  { id: "store-sales", title: "Physical store report", group: "Sales", description: "Daily store sales (all Sales Desk entries).", build: (f) => bucketReport(f, "day", { channel: "offline" }) },
   { id: "online-sales", title: "Online sales report", group: "Sales", description: "Daily website sales (paid orders).", build: (f) => bucketReport(f, "day", { channel: "online" }) },
   {
     id: "transactions", title: "Complete transaction report", group: "Sales", description: "Every transaction with buyer, value, payment, credit and returns.",

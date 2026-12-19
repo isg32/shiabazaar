@@ -15,7 +15,7 @@ import { ProductCard } from "@/components/shared/ProductCard";
 import { HomepagePopup } from "@/components/shared/HomepagePopup";
 import { HomepageNavbar } from "@/components/layout/Navbar";
 import { ScrollBookLazy } from "@/components/shared/ScrollBookLazy";
-import { SubBannerCarousel } from "@/components/shared/SubBannerCarousel";
+import { HeroSlideshow, type HeroSlide } from "@/components/shared/HeroSlideshow";
 
 const catMeta: Record<
   string,
@@ -110,15 +110,21 @@ export default async function HomePage() {
     categoryCounts.map((r) => [r.type, r._count.id]),
   );
 
-  // banners[0] = main hero, banners[1..3] = sub-banners
-  // Strip internal placeholder titles so they don't render as content
+  // banners[0..3] = the four hero slides (admin: Homepage → Hero slides). Strip the
+  // internal placeholder titles so they don't render as content; slide 1 falls
+  // back to a default image, the rest need an uploaded image to appear.
   const PLACEHOLDER = /^(Hero (Left|Right)|Sub-banner [1-3])$/i;
-  function displayTitle(b: (typeof banners)[0] | undefined) {
-    return b?.title && !PLACEHOLDER.test(b.title) ? b.title : null;
-  }
-
-  const mainBanner = banners[0] ?? null;
-  const subBanners = banners.slice(1, 4);
+  const heroSlides: HeroSlide[] = banners
+    .slice(0, 4)
+    .map((b, i) => ({
+      imageUrl: b.imageUrl ?? (i === 0 ? FALLBACK_MAIN : ""),
+      title: b.title && !PLACEHOLDER.test(b.title) ? b.title : null,
+      subtitle: b.subtitle,
+      ctaLabel: b.ctaLabel,
+      ctaUrl: b.ctaUrl,
+    }))
+    .filter((s) => s.imageUrl);
+  if (heroSlides.length === 0) heroSlides.push({ imageUrl: FALLBACK_MAIN, ctaLabel: "Explore Collection", ctaUrl: "/products" });
 
   return (
     <>
@@ -141,111 +147,8 @@ export default async function HomePage() {
       {/* ── Sticky navbar (homepage only) ───────── */}
       <HomepageNavbar />
 
-      {/* ── Hero — main banner + sub-banners ────── */}
-      <section className="bg-surface-soft">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6 lg:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-3 lg:gap-4">
-            {/* Main banner */}
-            <div
-              className="relative overflow-hidden rounded-xl"
-              style={{ height: "clamp(300px, 46vw, 580px)" }}
-            >
-              <Image
-                src={mainBanner?.imageUrl ?? FALLBACK_MAIN}
-                alt="Shia Bazaar"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 1024px) 100vw, calc(100vw - 340px)"
-              />
-              {/* Mobile: top gradient so top-left text is readable */}
-              <div className="absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-black/65 via-black/25 to-transparent sm:hidden" />
-
-              {(displayTitle(mainBanner) ||
-                mainBanner?.subtitle ||
-                mainBanner?.ctaLabel) && (
-                <div className="absolute inset-0 flex items-stretch">
-                  {/* Mobile layout: title top-left, button bottom-left */}
-                  <div className="flex sm:hidden flex-col justify-between px-5 pt-6 pb-6 w-full h-full">
-                    <div>
-                      {displayTitle(mainBanner) && (
-                        <h2
-                          className="text-white font-normal leading-[1.1] mb-2"
-                          style={{
-                            fontFamily: "var(--font-display)",
-                            fontSize: "clamp(30px, 9vw, 42px)",
-                            letterSpacing: "-0.5px",
-                          }}
-                        >
-                          {displayTitle(mainBanner)}
-                        </h2>
-                      )}
-                      <div className="flex items-center gap-1.5">
-                        <div className="h-px w-8 bg-accent-amber" />
-                        <svg
-                          width="5"
-                          height="5"
-                          viewBox="0 0 8 8"
-                          fill="none"
-                          className="text-accent-amber shrink-0"
-                        >
-                          <rect
-                            x="4"
-                            y="0.5"
-                            width="5"
-                            height="5"
-                            transform="rotate(45 4 0.5)"
-                            stroke="currentColor"
-                            strokeWidth="1"
-                          />
-                        </svg>
-                      </div>
-                    </div>
-                    <Link
-                      href={mainBanner?.ctaUrl || "/products"}
-                      className="self-start inline-flex items-center h-9 px-5 bg-white/90 text-ink text-[10px] font-medium tracking-[0.18em] uppercase rounded-sm hover:bg-white transition-colors"
-                    >
-                      {mainBanner?.ctaLabel || "Explore Collection"}
-                    </Link>
-                  </div>
-
-                  {/* Desktop layout: left-side panel */}
-                  <div className="hidden sm:flex w-[44%] flex-col justify-center px-8 lg:px-12 py-10">
-                    {displayTitle(mainBanner) && (
-                      <h2
-                        className="text-black font-normal leading-[1.1] mb-3"
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "clamp(24px, 3.5vw, 48px)",
-                          letterSpacing: "-0.5px",
-                        }}
-                      >
-                        {displayTitle(mainBanner)}
-                      </h2>
-                    )}
-                    {mainBanner?.subtitle && (
-                      <p className="text-black/90 text-sm leading-relaxed mb-7 max-w-[260px]">
-                        {mainBanner.subtitle}
-                      </p>
-                    )}
-                    <Link
-                      href={mainBanner?.ctaUrl || "/products"}
-                      className="self-start inline-flex items-center h-11 px-7 bg-ink text-canvas text-[11px] font-medium tracking-[0.18em] uppercase rounded-sm hover:bg-ink/80 transition-colors"
-                    >
-                      {mainBanner?.ctaLabel || "Explore Collection"}
-                    </Link>
-                  </div>
-                  <div className="hidden sm:flex flex-1" />
-                </div>
-              )}
-            </div>
-
-            {/* Sub-banners — client component for infinite scroll + active dots */}
-            <SubBannerCarousel banners={subBanners} />
-
-          </div>
-        </div>
-      </section>
+      {/* ── Hero — one full-width slideshow through all four banners ── */}
+      <HeroSlideshow slides={heroSlides} />
 
       {/* ── Marquee strip ────────────────────────── */}
       <div className="bg-surface-soft overflow-hidden py-3 border-y border-hairline">

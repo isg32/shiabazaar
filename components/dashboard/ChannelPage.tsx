@@ -69,7 +69,7 @@ export default async function ChannelPage({ channel, sp }: { channel: Channel; s
           {channel === "offline" ? (
             <div className="bg-surface-dark-elevated rounded-xl border border-white/8 overflow-hidden" data-testid="store-staff">
               <h2 className="px-5 py-3.5 border-b border-white/8 text-sm font-medium text-on-dark">Sales by employee</h2>
-              {staff.length === 0 ? <p className="text-sm text-on-dark-soft text-center py-6">No desk activity.</p> : staff.map((r) => (
+              {staff.length === 0 ? <p className="text-sm text-on-dark-soft text-center py-6">No Sales Desk activity.</p> : staff.map((r) => (
                 <p key={r.key} className="flex justify-between px-5 py-2 text-sm border-b border-white/5"><span className="text-on-dark">{r.name}</span><span className="text-on-dark-soft tabular-nums">{r.transactions} · {inr(r.sales)}</span></p>
               ))}
             </div>

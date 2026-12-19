@@ -9,7 +9,7 @@ import { productRowsOf, type ProductRow } from "@/lib/bi/products";
 import { VIZ } from "@/lib/bi/colors";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Products" };
+export const metadata: Metadata = { title: "Business Dashboard — Products" };
 
 function ProductTable({ title, rows, metric, testId }: { title: string; rows: ProductRow[]; metric: "revenue" | "qty" | "discount"; testId: string }) {
   return (

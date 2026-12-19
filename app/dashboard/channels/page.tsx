@@ -10,7 +10,7 @@ import { VIZ } from "@/lib/bi/colors";
 import { categoryOptions } from "@/lib/bi/categories";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Online vs store" };
+export const metadata: Metadata = { title: "Business Dashboard — Online vs store" };
 
 export default async function Channels({ searchParams }: { searchParams: Promise<SearchParams> }) {
   await requireDashboardPage();

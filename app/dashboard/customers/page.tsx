@@ -10,7 +10,7 @@ import { withFilters } from "@/lib/bi/filters";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Customers" };
+export const metadata: Metadata = { title: "Business Dashboard — Customers" };
 
 const day = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 

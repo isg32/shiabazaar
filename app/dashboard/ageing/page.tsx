@@ -9,7 +9,7 @@ import { inr } from "@/lib/bi/format";
 import type { SearchParams } from "@/lib/bi/filters";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Credit ageing" };
+export const metadata: Metadata = { title: "Business Dashboard — Credit ageing" };
 
 export default async function Ageing({ searchParams }: { searchParams: Promise<SearchParams> }) {
   await requireDashboardPage();

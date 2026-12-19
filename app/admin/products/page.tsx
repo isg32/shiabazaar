@@ -122,7 +122,7 @@ export default function AdminProducts() {
           </button>
           <a
             href="/admin/products/new"
-            className="h-9 px-4 bg-primary text-white text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors"
+            className="h-9 px-4 bg-primary text-on-primary text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors"
           >
             <Plus size={14} /> Add Product
           </a>

@@ -358,7 +358,7 @@ export default function NewProductPage() {
                 className={`relative w-10 h-6 rounded-full transition-colors ${form.inStock ? "bg-primary" : "bg-white/20"}`}
               >
                 <span
-                  className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${form.inStock ? "translate-x-0.4" : "-translate-x-4"}`}
+                  className={`absolute top-0.5 w-5 h-5 rounded-full bg-on-primary shadow transition-transform ${form.inStock ? "translate-x-0.4" : "-translate-x-4"}`}
                 />
               </button>
               <label className="text-sm text-on-dark">
@@ -526,18 +526,18 @@ export default function NewProductPage() {
                       title="Set as cover"
                       className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${p.isCover ? "bg-accent-amber" : "bg-white/20 hover:bg-accent-amber"}`}
                     >
-                      <Star size={12} className="text-white" />
+                      <Star size={12} className="text-on-primary" />
                     </button>
                     <button
                       type="button"
                       onClick={() => removePreview(i)}
                       className="w-7 h-7 rounded-full bg-error/80 hover:bg-error flex items-center justify-center"
                     >
-                      <X size={12} className="text-white" />
+                      <X size={12} className="text-on-primary" />
                     </button>
                   </div>
                   {p.isCover && (
-                    <span className="absolute bottom-1.5 left-1.5 text-[9px] font-medium bg-accent-amber text-white px-1.5 py-0.5 rounded uppercase tracking-wide">
+                    <span className="absolute bottom-1.5 left-1.5 text-[9px] font-medium bg-accent-amber text-on-primary px-1.5 py-0.5 rounded uppercase tracking-wide">
                       Cover
                     </span>
                   )}
@@ -646,7 +646,7 @@ export default function NewProductPage() {
           <button
             type="submit"
             disabled={saving}
-            className="h-10 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors flex items-center gap-2 disabled:opacity-60"
+            className="h-10 px-6 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors flex items-center gap-2 disabled:opacity-60"
           >
             {saving && <Loader2 size={14} className="animate-spin" />}
             {saving ? "Saving…" : "Save Product"}

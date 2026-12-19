@@ -178,7 +178,7 @@ export default function AdminCoupons() {
             onClick={toggleAutoEnabled}
             className={`relative w-10 h-5 rounded-full transition-colors ${autoEnabled ? "bg-primary" : "bg-white/15"}`}
           >
-            <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${autoEnabled ? "left-5.5" : "left-0.5"}`} />
+            <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-on-primary transition-all ${autoEnabled ? "left-5.5" : "left-0.5"}`} />
           </button>
         </div>
         <p className="text-xs text-on-dark-soft mb-4">
@@ -265,7 +265,7 @@ export default function AdminCoupons() {
           </div>
           <div className="lg:col-span-2 flex items-end">
             <button onClick={handleSave} disabled={saving}
-              className="h-9 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors flex items-center gap-2 disabled:opacity-60">
+              className="h-9 px-6 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors flex items-center gap-2 disabled:opacity-60">
               {saving ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
               Save Coupon
             </button>

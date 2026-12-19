@@ -12,7 +12,7 @@ import { inr } from "@/lib/bi/format";
 import { categoryOptions } from "@/lib/bi/categories";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Sales analytics" };
+export const metadata: Metadata = { title: "Business Dashboard — Sales analytics" };
 
 const slice = (f: Facts, from: Date, to: Date) => {
   const inR = (d: Date) => d >= from && d < to;

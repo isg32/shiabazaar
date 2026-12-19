@@ -10,7 +10,7 @@ import { categoryOptions } from "@/lib/bi/categories";
 import { VIZ } from "@/lib/bi/colors";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Staff performance" };
+export const metadata: Metadata = { title: "Business Dashboard — Staff performance" };
 
 export default async function Staff({ searchParams }: { searchParams: Promise<SearchParams> }) {
   await requireDashboardPage();
@@ -22,7 +22,7 @@ export default async function Staff({ searchParams }: { searchParams: Promise<Se
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-on-dark">Salesperson / user performance</h1>
-          <p className="text-sm text-on-dark-soft mt-0.5 mb-5">{f.period.label} · who entered each desk sale, issue and payment</p>
+          <p className="text-sm text-on-dark-soft mt-0.5 mb-5">{f.period.label} · who entered each Sales Desk sale, issue and payment</p>
         </div>
         <ExportLinks id="staff-performance" sp={sp} />
       </div>

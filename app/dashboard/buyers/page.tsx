@@ -11,7 +11,7 @@ import { categoryOptions } from "@/lib/bi/categories";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Sales by buyer type" };
+export const metadata: Metadata = { title: "Business Dashboard — Sales by buyer type" };
 
 export default async function Buyers({ searchParams }: { searchParams: Promise<SearchParams> }) {
   await requireDashboardPage();

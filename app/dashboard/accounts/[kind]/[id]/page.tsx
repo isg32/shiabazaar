@@ -14,7 +14,7 @@ import { buildStatement } from "@/lib/statement";
 import type { SearchParams } from "@/lib/bi/filters";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Account statement" };
+export const metadata: Metadata = { title: "Business Dashboard — Account statement" };
 
 const day = (d: string | Date) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 const bal = (p: number) => (p < 0 ? `${inr(-p)} adv` : inr(p));

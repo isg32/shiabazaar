@@ -1,28 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { cn } from "@/lib/utils";
+// Fonts are self-hosted from npm so builds don't depend on fetching Google Fonts.
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import { AuthProvider } from "./auth-provider";
 import "./globals.css";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const jakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -40,15 +22,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn(
-        cormorant.variable,
-        jakartaSans.variable,
-        jetbrains.variable
-      )}
-    >
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col antialiased bg-canvas text-body">
         <AuthProvider>{children}</AuthProvider>
       </body>

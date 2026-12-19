@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { Loader2, LogOut, Menu, X, type LucideIcon } from "lucide-react";
+import { Loader2, LogOut, Menu, Moon, Sun, X, type LucideIcon } from "lucide-react";
+import { PANEL_THEME_COOKIE, type PanelTheme } from "@/lib/panel-theme-shared";
 
 export type NavItem = { href: string; label: string; Icon: LucideIcon };
 export type NavGroup = { label: string | null; items: NavItem[] };
@@ -11,20 +12,24 @@ export type NavGroup = { label: string | null; items: NavItem[] };
 type Props = {
   /** Nav groups rendered in the sidebar, in order. */
   groups: NavGroup[];
-  /** Small uppercase badge under the wordmark, e.g. "Admin" or "Desk". */
+  /** Small uppercase badge under the wordmark, e.g. "Admin" or "Sales Desk". */
   badge: string;
   /** Where the brand link points. */
   homeHref?: string;
   /** The section root href — matched exactly for the "active" state; every other item uses startsWith. */
   activeBase: string;
   onSignOut: () => void | Promise<void>;
+  /** Theme read from the cookie on the server, so the first paint is already right. */
+  theme?: PanelTheme;
   children: React.ReactNode;
 };
 
 /**
- * The shared dark dashboard chrome used by both `/admin` and `/desk`. Layout,
- * spacing and colours are identical across both — only `groups` / `badge` /
- * `activeBase` differ.
+ * The shared dashboard chrome used by `/admin`, `/desk` and `/dashboard`. Layout,
+ * spacing and colours are identical across all three — only `groups` / `badge` /
+ * `activeBase` differ. Light by default; the dark/light toggle is remembered in a
+ * cookie. The light palette is a token remap scoped to `[data-panel-theme="light"]`
+ * in globals.css, so pages keep using the same utility classes in both themes.
  */
 export default function DashboardShell({
   groups,
@@ -32,9 +37,16 @@ export default function DashboardShell({
   homeHref = "/",
   activeBase,
   onSignOut,
+  theme: initialTheme = "light",
   children,
 }: Props) {
   const pathname = usePathname();
+  const [theme, setTheme] = useState<PanelTheme>(initialTheme);
+  function toggleTheme() {
+    const next: PanelTheme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.cookie = `${PANEL_THEME_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+  }
   // The phone drawer remembers the path it was opened on, so it closes by itself
   // once a tapped link's page has arrived — keeping the pending spinner visible
   // until then instead of dropping the user back on the old page.
@@ -61,7 +73,10 @@ export default function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-surface-dark">
+    <div
+      data-panel-theme={theme}
+      className={`${theme === "dark" ? "dark " : ""}min-h-screen flex flex-col md:flex-row bg-surface-dark text-on-dark`}
+    >
 
       {/* ── Phone/tablet top bar ── */}
       <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-surface-dark border-b border-white/8" style={{ top: "env(safe-area-inset-top, 0px)" }}>
@@ -125,7 +140,14 @@ export default function DashboardShell({
         </nav>
 
         {/* Sign out */}
-        <div className="px-3 py-4 border-t border-white/8">
+        <div className="px-3 py-4 border-t border-white/8 flex flex-col gap-0.5">
+          <button
+            onClick={toggleTheme}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-on-dark-soft hover:text-on-dark hover:bg-surface-dark-elevated transition-colors"
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === "dark" ? "Light mode" : "Dark mode"}
+          </button>
           <button
             onClick={onSignOut}
             className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-on-dark-soft hover:text-error hover:bg-error/10 transition-colors"

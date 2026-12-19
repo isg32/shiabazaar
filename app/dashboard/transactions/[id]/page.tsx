@@ -9,7 +9,7 @@ import { inr } from "@/lib/bi/format";
 import { buyerName } from "@/lib/bi/orders";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Transaction" };
+export const metadata: Metadata = { title: "Business Dashboard — Transaction" };
 
 export default async function TransactionDetail({ params }: { params: Promise<{ id: string }> }) {
   await requireDashboardPage();

@@ -4,7 +4,7 @@ import { requireDashboardPage, getDashboardViewer } from "@/lib/staff-guard";
 import SettingsForm from "./SettingsForm";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Settings" };
+export const metadata: Metadata = { title: "Business Dashboard — Settings" };
 
 export default async function DashboardSettings() {
   await requireDashboardPage();

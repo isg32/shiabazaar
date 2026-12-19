@@ -9,7 +9,7 @@ import { categoryOptions } from "@/lib/bi/categories";
 import { buyerName, orderWhere } from "@/lib/bi/orders";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Transactions" };
+export const metadata: Metadata = { title: "Business Dashboard — Transactions" };
 
 const PAGE = 50;
 

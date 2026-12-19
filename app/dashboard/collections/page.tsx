@@ -15,7 +15,7 @@ import { inr, pct } from "@/lib/bi/format";
 import { VIZ } from "@/lib/bi/colors";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Payments & collections" };
+export const metadata: Metadata = { title: "Business Dashboard — Payments & collections" };
 
 export default async function Collections({ searchParams }: { searchParams: Promise<SearchParams> }) {
   await requireDashboardPage();

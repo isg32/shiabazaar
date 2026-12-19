@@ -15,7 +15,7 @@ import { inr, pct } from "@/lib/bi/format";
 import { categoryOptions } from "@/lib/bi/categories";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Discount analysis" };
+export const metadata: Metadata = { title: "Business Dashboard — Discount analysis" };
 
 function Mini({ title, head, rows, testId }: { title: string; head: string[]; rows: (string | number)[][]; testId?: string }) {
   return (

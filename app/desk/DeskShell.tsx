@@ -1,15 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, ShoppingBag, School, Truck, Warehouse, Globe, Layers } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, School, Truck, Warehouse, ListOrdered, Layers } from "lucide-react";
 import { signOut as authSignOut } from "@/lib/auth/session";
 import DashboardShell, { type NavGroup } from "@/components/layout/DashboardShell";
+import type { PanelTheme } from "@/lib/panel-theme-shared";
 
 const groups: NavGroup[] = [
   {
     label: null,
     items: [
-      { href: "/desk", label: "Dashboard", Icon: LayoutDashboard },
+      { href: "/desk", label: "Overview", Icon: LayoutDashboard },
     ],
   },
   {
@@ -38,14 +39,14 @@ const groups: NavGroup[] = [
     ],
   },
   {
-    label: "Online",
+    label: "All orders",
     items: [
-      { href: "/desk/online", label: "Orders", Icon: Globe },
+      { href: "/desk/orders", label: "Orders", Icon: ListOrdered },
     ],
   },
 ];
 
-export default function DeskShell({ children }: { children: React.ReactNode }) {
+export default function DeskShell({ children, theme }: { children: React.ReactNode; theme: PanelTheme }) {
   const router = useRouter();
 
   async function signOut() {
@@ -54,7 +55,7 @@ export default function DeskShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <DashboardShell groups={groups} badge="Desk" activeBase="/desk" onSignOut={signOut}>
+    <DashboardShell groups={groups} badge="Sales Desk" activeBase="/desk" onSignOut={signOut} theme={theme}>
       {children}
     </DashboardShell>
   );

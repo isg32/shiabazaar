@@ -290,7 +290,7 @@ function UserMenu() {
 }
 
 // Shared inner nav — used by both fixed (layout) and sticky (homepage) versions
-function NavInner({ onClose }: { onClose?: () => void }) {
+function NavInner({ onClose, hideLogoOnDesktop = false }: { onClose?: () => void; hideLogoOnDesktop?: boolean }) {
   const router = useRouter();
   const session = useSession();
   const { count: cartCount } = useCart();
@@ -319,7 +319,10 @@ function NavInner({ onClose }: { onClose?: () => void }) {
     <>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 text-ink shrink-0">
+        <Link
+          href="/"
+          className={`flex items-center gap-2.5 text-ink shrink-0 transition-opacity duration-300 ${hideLogoOnDesktop ? "lg:opacity-0 lg:pointer-events-none" : ""}`}
+        >
           <Image
             src="/logo-main.png"
             alt="Shia Bazaar"
@@ -448,7 +451,7 @@ export function Navbar() {
   const pathname = usePathname();
   if (pathname === "/") return null;
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-canvas border-b border-hairline">
+    <header data-layout-nav className="fixed top-0 left-0 right-0 z-50 h-16 bg-canvas border-b border-hairline">
       <NavInner />
     </header>
   );
@@ -456,9 +459,21 @@ export function Navbar() {
 
 // Homepage version — sticky, rendered inline after brand-header in page.tsx
 export function HomepageNavbar() {
+  // The big brand header above already shows the logo; repeat it in the bar only
+  // once that header has scrolled out of view (it is hidden below lg, where the
+  // bar's logo is always shown). Starts "in view" so desktop never flashes two logos.
+  const [brandInView, setBrandInView] = useState(true);
+  useEffect(() => {
+    const el = document.getElementById("brand-header");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setBrandInView(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 h-16 bg-canvas border-t border-b border-hairline">
-      <NavInner />
+      <NavInner hideLogoOnDesktop={brandInView} />
     </header>
   );
 }

@@ -13,10 +13,10 @@ type ProductOption = { id: string; title: string; type: string };
 const BLANK_POPUP = { title: "", code: "", trigger: "page_load", delayMs: 3000 };
 
 const HERO_SLOTS = [
-  { label: "Main Banner",  position: 0 },
-  { label: "Sub-banner 1", position: 1 },
-  { label: "Sub-banner 2", position: 2 },
-  { label: "Sub-banner 3", position: 3 },
+  { label: "Slide 1",  position: 0 },
+  { label: "Slide 2", position: 1 },
+  { label: "Slide 3", position: 2 },
+  { label: "Slide 4", position: 3 },
 ] as const;
 
 export default function AdminHomepage() {
@@ -34,6 +34,8 @@ export default function AdminHomepage() {
   const [showPopupForm,  setShowPopupForm]  = useState(false);
   const [popupForm,      setPopupForm]      = useState(BLANK_POPUP);
   const [addFeaturedId,  setAddFeaturedId]  = useState("");
+  // Which part of the catalogue the featured picker draws from.
+  const [featuredKind,   setFeaturedKind]   = useState<"book" | "other">("book");
   const [saving,         setSaving]         = useState(false);
   const fileRef0 = useRef<HTMLInputElement>(null);
   const fileRef1 = useRef<HTMLInputElement>(null);
@@ -69,6 +71,11 @@ export default function AdminHomepage() {
       setLoading(false);
     });
   }, []);
+
+  // Books vs everything else (gifts, ladies, gents, other), minus what's already featured.
+  const featuredOptions = products.filter(p =>
+    (featuredKind === "book" ? p.type === "book" : p.type !== "book") &&
+    !featured.some(f => f.product.id === p.id));
 
   const bannerAtSlot = (slotIndex: number) => banners.find(b => b.position === slotIndex) ?? null;
 
@@ -247,7 +254,7 @@ export default function AdminHomepage() {
                   {banner?.imageUrl ? (
                     <Image src={banner.imageUrl} alt={label} fill className="object-cover" sizes="400px" />
                   ) : (
-                    <ImageIcon size={28} className="text-white/20" />
+                    <ImageIcon size={28} className="text-on-primary/20" />
                   )}
                   {isUploading && (
                     <div className="absolute inset-0 bg-black/60 flex items-center justify-center gap-2 text-on-dark text-sm">
@@ -263,7 +270,7 @@ export default function AdminHomepage() {
                       <input ref={fileRefs[position]} type="file" accept="image/*" className="hidden"
                         onChange={e => { const f = e.target.files?.[0]; if (f) uploadHeroImage(position, f); e.target.value = ""; }} />
                       <button onClick={() => fileRefs[position].current?.click()} disabled={isUploading}
-                        className="h-7 px-3 text-xs bg-primary text-white rounded flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
+                        className="h-7 px-3 text-xs bg-primary text-on-primary rounded flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
                         <Upload size={11} /> {banner?.imageUrl ? "Replace" : "Upload"}
                       </button>
                       {banner?.imageUrl && (
@@ -306,17 +313,25 @@ export default function AdminHomepage() {
           <h2 className="text-base font-medium text-on-dark">Featured Products</h2>
           <div className="flex items-center gap-2">
             <select
-              value={addFeaturedId}
-              onChange={e => setAddFeaturedId(e.target.value)}
+              value={featuredKind}
+              onChange={e => { setFeaturedKind(e.target.value as "book" | "other"); setAddFeaturedId(""); }}
+              aria-label="Product source"
               className="h-8 px-2 text-xs bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark focus:outline-none focus:border-primary"
             >
-              <option value="">Select product…</option>
-              {products
-                .filter(p => !featured.some(f => f.product.id === p.id))
-                .map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
+              <option value="book">Books</option>
+              <option value="other">Other products</option>
+            </select>
+            <select
+              value={addFeaturedId}
+              onChange={e => setAddFeaturedId(e.target.value)}
+              aria-label="Product to feature"
+              className="h-8 max-w-[16rem] px-2 text-xs bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark focus:outline-none focus:border-primary"
+            >
+              <option value="">{featuredKind === "book" ? "Select book…" : "Select product…"}</option>
+              {featuredOptions.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
             </select>
             <button onClick={addFeatured} disabled={!addFeaturedId || saving}
-              className="h-8 px-3 text-xs bg-primary text-white rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
+              className="h-8 px-3 text-xs bg-primary text-on-primary rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
               <Plus size={12} /> Add
             </button>
           </div>
@@ -374,7 +389,7 @@ export default function AdminHomepage() {
                 .map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
             </select>
             <button onClick={addPopularBook} disabled={!addPopularId || saving}
-              className="h-8 px-3 text-xs bg-primary text-white rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
+              className="h-8 px-3 text-xs bg-primary text-on-primary rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
               <Plus size={12} /> Add
             </button>
           </div>
@@ -420,7 +435,7 @@ export default function AdminHomepage() {
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-medium text-on-dark">Popups</h2>
-          <button onClick={() => setShowPopupForm(v => !v)} className="h-8 px-3 text-xs bg-primary text-white rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors">
+          <button onClick={() => setShowPopupForm(v => !v)} className="h-8 px-3 text-xs bg-primary text-on-primary rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors">
             <Plus size={12} /> Add Popup
           </button>
         </div>
@@ -440,7 +455,7 @@ export default function AdminHomepage() {
             </div>
             <div className="flex gap-2">
               <button onClick={savePopup} disabled={saving || !popupForm.title}
-                className="h-8 px-4 text-xs bg-primary text-white rounded-md hover:bg-primary-active transition-colors disabled:opacity-60">
+                className="h-8 px-4 text-xs bg-primary text-on-primary rounded-md hover:bg-primary-active transition-colors disabled:opacity-60">
                 {saving ? "Saving…" : "Save Popup"}
               </button>
               <button onClick={() => setShowPopupForm(false)} className="h-8 px-4 text-xs border border-white/10 text-on-dark-soft rounded-md hover:text-on-dark transition-colors">

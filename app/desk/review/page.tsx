@@ -188,7 +188,7 @@ export default function ProductReview() {
       <div className="flex flex-wrap gap-1.5 mb-4" role="group" aria-label="Which products to review">
         {FILTERS.map(([f, label]) => (
           <button key={f} onClick={() => changeFilter(f)} aria-pressed={filter === f}
-            className={`h-8 px-3 rounded-full text-xs font-medium transition-colors ${filter === f ? "bg-primary text-white" : "bg-white/5 text-on-dark-soft hover:text-on-dark hover:bg-white/10"}`}>
+            className={`h-8 px-3 rounded-full text-xs font-medium transition-colors ${filter === f ? "bg-primary text-on-primary" : "bg-white/5 text-on-dark-soft hover:text-on-dark hover:bg-white/10"}`}>
             {label}
           </button>
         ))}

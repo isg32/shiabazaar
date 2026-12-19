@@ -6,7 +6,7 @@ import { loadAlerts, type Alert, type Severity } from "@/lib/bi/alerts";
 import { VIZ } from "@/lib/bi/colors";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Alerts" };
+export const metadata: Metadata = { title: "Business Dashboard — Alerts" };
 
 const SEV: Record<Severity, { label: string; color: string; Icon: typeof AlertOctagon }> = {
   critical: { label: "Critical", color: VIZ.status.critical, Icon: AlertOctagon },

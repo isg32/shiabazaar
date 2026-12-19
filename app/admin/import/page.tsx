@@ -248,7 +248,7 @@ export default function ImportPage() {
           const s = (i + 1) as 1 | 2 | 3;
           return (
             <div key={s} className="flex items-center gap-3">
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium ${step >= s ? "bg-primary text-white" : "bg-surface-dark-elevated text-on-dark-soft"}`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium ${step >= s ? "bg-primary text-on-primary" : "bg-surface-dark-elevated text-on-dark-soft"}`}>
                 {s}
               </div>
               <span className={`text-sm ${step >= s ? "text-on-dark" : "text-on-dark-soft"}`}>{label}</span>
@@ -328,7 +328,7 @@ export default function ImportPage() {
                     onClick={() => setDuplicateMode(mode)}
                     className={`px-3 py-1 font-medium capitalize transition-colors ${
                       duplicateMode === mode
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-on-primary"
                         : "text-on-dark-soft hover:text-on-dark"
                     }`}
                   >
@@ -410,7 +410,7 @@ export default function ImportPage() {
                             type="button"
                             onClick={() => setDecisions((prev) => ({ ...prev, [u.name]: { ...prev[u.name], action } }))}
                             className={`px-3 py-1.5 font-medium capitalize transition-colors ${
-                              d.action === action ? "bg-primary text-white" : "text-on-dark-soft hover:text-on-dark"
+                              d.action === action ? "bg-primary text-on-primary" : "text-on-dark-soft hover:text-on-dark"
                             }`}
                           >
                             {action === "auto" ? "Auto-create" : action}
@@ -467,7 +467,7 @@ export default function ImportPage() {
                   type="button"
                   onClick={applyDecisionsAndImport}
                   disabled={resolving}
-                  className="px-4 py-1.5 text-xs bg-primary text-white rounded-md hover:bg-primary-active disabled:opacity-50"
+                  className="px-4 py-1.5 text-xs bg-primary text-on-primary rounded-md hover:bg-primary-active disabled:opacity-50"
                 >
                   {resolving ? "Creating categories…" : "Continue Import"}
                 </button>
@@ -486,7 +486,7 @@ export default function ImportPage() {
               <button
                 onClick={handleImportClick}
                 disabled={rowsToImport.length === 0 || checking}
-                className="px-5 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-active disabled:opacity-40"
+                className="px-5 py-2 text-sm bg-primary text-on-primary rounded-md hover:bg-primary-active disabled:opacity-40"
               >
                 {checking ? "Checking categories…" : `Import ${rowsToImport.length} rows`}
               </button>
@@ -549,7 +549,7 @@ export default function ImportPage() {
                 </button>
                 <a
                   href="/admin/products"
-                  className="px-5 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-active"
+                  className="px-5 py-2 text-sm bg-primary text-on-primary rounded-md hover:bg-primary-active"
                 >
                   View products
                 </a>

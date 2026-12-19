@@ -66,7 +66,7 @@ export async function loadAlerts(now = Date.now()): Promise<Alert[]> {
   for (const o of recent) {
     const href = `/dashboard/transactions/${o.id}`;
     const counted = o.status !== "cancelled" && (o.channel === "offline" || o.amountPaid > 0);
-    if (o.status === "cancelled" && o.channel === "offline") out.push({ severity: "warning", group: "Operations", href, title: `Cancelled transaction ${ref(o.id)}`, detail: `desk entry cancelled (${inr(o.subtotal)})` });
+    if (o.status === "cancelled" && o.channel === "offline") out.push({ severity: "warning", group: "Operations", href, title: `Cancelled transaction ${ref(o.id)}`, detail: `Sales Desk entry cancelled (${inr(o.subtotal)})` });
     if (!counted) continue;
     const gross = o.items.reduce((s, i) => s + (i.mrp ?? i.price) * i.qty, 0);
     const net = o.subtotal - o.discountAmount;

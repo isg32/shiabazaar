@@ -40,7 +40,7 @@ export async function requireDashboardPage(): Promise<void> {
 }
 
 /**
- * Route-handler guard for the clerk desk. Passes for clerks OR admins (an admin
+ * Route-handler guard for the Sales Desk. Passes for clerks OR admins (an admin
  * implicitly has desk access). Mirrors `requireAdmin` — returns `null` on success
  * or `{ error: NextResponse }` (401 / 403).
  */

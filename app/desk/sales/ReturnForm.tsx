@@ -85,7 +85,7 @@ export default function ReturnForm({ order, onClose, onDone, credit = true }: { 
       {error && <p className="text-sm text-error mb-3">{error}</p>}
       <button
         onClick={submit} disabled={saving}
-        className="h-9 px-5 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
+        className="h-9 px-5 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
       >
         {saving ? "Saving…" : "Record return"}
       </button>

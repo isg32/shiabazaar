@@ -257,7 +257,7 @@ export default function AdminOrders() {
 
       {channel !== "online" && (
         <p className="text-xs text-on-dark-soft mb-4 -mt-1">
-          Offline sales, school issues and vendor issues are managed on the <a href="/desk" className="text-primary hover:underline">clerk desk</a>. Status and tracking are read-only here.
+          Offline sales, school issues and vendor issues are managed on the <a href="/desk" className="text-primary hover:underline">Sales Desk</a>. Status and tracking are read-only here.
         </p>
       )}
 

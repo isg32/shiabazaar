@@ -11,7 +11,7 @@ import { inr, pct } from "@/lib/bi/format";
 import { categoryOptions } from "@/lib/bi/categories";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Top & bottom performers" };
+export const metadata: Metadata = { title: "Business Dashboard — Top & bottom performers" };
 
 function Rank({ title, head, rows, more, testId }: { title: string; head: string[]; rows: (string | number)[][]; more?: string; testId?: string }) {
   return (

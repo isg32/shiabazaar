@@ -415,7 +415,7 @@ export default function EditBookPage({
                 className={`relative w-9 h-5 rounded-full transition-colors ${form.inStock ? "bg-primary" : "bg-on-dark-soft/30"}`}
               >
                 <span
-                  className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${form.inStock ? "translate-x-0.4" : "-translate-x-4"}`}
+                  className={`absolute top-0.5 w-4 h-4 rounded-full bg-on-primary transition-transform ${form.inStock ? "translate-x-0.4" : "-translate-x-4"}`}
                 />
               </button>
               <label className="text-sm text-on-dark">In Stock</label>
@@ -427,7 +427,7 @@ export default function EditBookPage({
                 className={`relative w-9 h-5 rounded-full transition-colors ${popular ? "bg-accent-amber" : "bg-on-dark-soft/30"}`}
               >
                 <span
-                  className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${popular ? "translate-x-0.4" : "-translate-x-4"}`}
+                  className={`absolute top-0.5 w-4 h-4 rounded-full bg-on-primary transition-transform ${popular ? "translate-x-0.4" : "-translate-x-4"}`}
                 />
               </button>
               <label className="text-sm text-on-dark">Popular Book</label>
@@ -588,18 +588,18 @@ export default function EditBookPage({
                       onClick={() => setExistingCover(img.id)}
                       className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${img.isCover ? "bg-accent-amber" : "bg-white/20 hover:bg-accent-amber"}`}
                     >
-                      <Star size={12} className="text-white" />
+                      <Star size={12} className="text-on-primary" />
                     </button>
                     <button
                       type="button"
                       onClick={() => removeExistingImage(img.id)}
                       className="w-7 h-7 rounded-full bg-error/80 hover:bg-error flex items-center justify-center"
                     >
-                      <Trash2 size={12} className="text-white" />
+                      <Trash2 size={12} className="text-on-primary" />
                     </button>
                   </div>
                   {img.isCover && (
-                    <span className="absolute bottom-1.5 left-1.5 text-[9px] font-medium bg-accent-amber text-white px-1.5 py-0.5 rounded uppercase tracking-wide">
+                    <span className="absolute bottom-1.5 left-1.5 text-[9px] font-medium bg-accent-amber text-on-primary px-1.5 py-0.5 rounded uppercase tracking-wide">
                       Cover
                     </span>
                   )}
@@ -622,18 +622,18 @@ export default function EditBookPage({
                       onClick={() => setNewCover(i)}
                       className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${img.isCover ? "bg-accent-amber" : "bg-white/20 hover:bg-accent-amber"}`}
                     >
-                      <Star size={12} className="text-white" />
+                      <Star size={12} className="text-on-primary" />
                     </button>
                     <button
                       type="button"
                       onClick={() => removeNewImage(i)}
                       className="w-7 h-7 rounded-full bg-error/80 hover:bg-error flex items-center justify-center"
                     >
-                      <X size={12} className="text-white" />
+                      <X size={12} className="text-on-primary" />
                     </button>
                   </div>
                   {img.isCover && (
-                    <span className="absolute bottom-1.5 left-1.5 text-[9px] font-medium bg-accent-amber text-white px-1.5 py-0.5 rounded uppercase tracking-wide">
+                    <span className="absolute bottom-1.5 left-1.5 text-[9px] font-medium bg-accent-amber text-on-primary px-1.5 py-0.5 rounded uppercase tracking-wide">
                       Cover
                     </span>
                   )}
@@ -655,7 +655,7 @@ export default function EditBookPage({
           <button
             type="submit"
             disabled={saving}
-            className="h-10 px-6 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors flex items-center gap-2 disabled:opacity-60"
+            className="h-10 px-6 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors flex items-center gap-2 disabled:opacity-60"
           >
             {saving && <Loader2 size={14} className="animate-spin" />}
             {saving ? "Saving…" : "Save Book"}

@@ -42,7 +42,7 @@ export default function SettingsForm({ initial, canEdit }: { initial: Record<str
       </div>
       {canEdit ? (
         <div className="flex items-center gap-3 mt-6">
-          <button onClick={save} disabled={saving} className="h-9 px-5 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active disabled:opacity-50">
+          <button onClick={save} disabled={saving} className="h-9 px-5 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active disabled:opacity-50">
             {saving ? "Saving…" : "Save settings"}
           </button>
           {msg && <span className={`text-sm ${msg.ok ? "text-success" : "text-error"}`}>{msg.text}</span>}

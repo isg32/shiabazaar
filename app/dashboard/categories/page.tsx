@@ -13,7 +13,7 @@ import { VIZ } from "@/lib/bi/colors";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Categories" };
+export const metadata: Metadata = { title: "Business Dashboard — Categories" };
 
 const MAINS: MainCategory[] = ["Books", "Gifts", "Other"];
 const GROUP: Record<MainCategory, string> = { Books: "book", Gifts: "gift", Other: "other" };

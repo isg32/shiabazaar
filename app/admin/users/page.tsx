@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { Search, ShieldOff, Shield, Loader2 } from "lucide-react";
+import { ROLE_LABELS, ROLE_HINTS, isStaffUser, isVisitor } from "@/lib/roles";
 
 interface User {
   id: string;
@@ -14,8 +15,8 @@ interface User {
   createdAt: string;
 }
 
-const STATUS_TABS = ["All", "Active", "Banned", "Staff"];
-const isStaff = (u: User) => u.isAdmin || u.isClerk || u.isReader;
+const STATUS_TABS = ["All", "Active", "Banned", "Staff", "Visitors"];
+const isStaff = isStaffUser;
 
 export default function AdminUsers() {
   const [query,     setQuery]     = useState("");
@@ -36,6 +37,7 @@ export default function AdminUsers() {
         statusTab === "All" ? true :
         statusTab === "Banned" ? u.banned :
         statusTab === "Staff" ? isStaff(u) :
+        statusTab === "Visitors" ? isVisitor(u) :
         !u.banned; // Active
       return tabOk && (!q || (u.name ?? "").toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
     });
@@ -63,8 +65,8 @@ export default function AdminUsers() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-semibold text-on-dark">Users</h1>
-          <p className="text-sm text-on-dark-soft mt-0.5">{users.length} registered · {active} active · {banned} banned · {staff} staff</p>
-          <p className="text-xs text-on-dark-soft/70 mt-1">Roles can be given to anyone with an account. Clerk = desk, Reader = BI dashboard (read-only), Admin = everything.</p>
+          <p className="text-sm text-on-dark-soft mt-0.5">{users.length} registered · {active} active · {banned} banned · {staff} staff · {users.length - staff} visitors</p>
+          <p className="text-xs text-on-dark-soft/70 mt-1">Roles can be given to anyone with an account. {ROLE_LABELS.shopManager} = {ROLE_HINTS.shopManager}, {ROLE_LABELS.accounts} = {ROLE_HINTS.accounts}, {ROLE_LABELS.admin} = {ROLE_HINTS.admin}. {ROLE_LABELS.visitor} = {ROLE_HINTS.visitor}.</p>
         </div>
       </div>
 
@@ -133,25 +135,31 @@ export default function AdminUsers() {
                         u.isAdmin ? "bg-primary/15 text-primary hover:bg-primary/25" : "bg-white/5 text-on-dark-soft hover:bg-white/10"
                       }`}
                     >
-                      Admin
+                      {ROLE_LABELS.admin}
                     </button>
                     <button
                       onClick={() => patchUser(u.id, { isClerk: !u.isClerk })}
+                      title={`Access to the ${ROLE_HINTS.shopManager}`}
                       className={`px-2 py-1 rounded text-[11px] font-medium transition-colors ${
                         u.isClerk ? "bg-accent-amber/20 text-accent-amber hover:bg-accent-amber/30" : "bg-white/5 text-on-dark-soft hover:bg-white/10"
                       }`}
                     >
-                      Clerk
+                      {ROLE_LABELS.shopManager}
                     </button>
                     <button
                       onClick={() => patchUser(u.id, { isReader: !u.isReader })}
-                      title="Read-only access to the BI dashboard"
+                      title={`Read-only access to the ${ROLE_HINTS.accounts.replace(" (read-only)", "")}`}
                       className={`px-2 py-1 rounded text-[11px] font-medium transition-colors ${
                         u.isReader ? "bg-accent-teal/20 text-accent-teal hover:bg-accent-teal/30" : "bg-white/5 text-on-dark-soft hover:bg-white/10"
                       }`}
                     >
-                      Reader
+                      {ROLE_LABELS.accounts}
                     </button>
+                    {isVisitor(u) && (
+                      <span title={ROLE_HINTS.visitor} className="px-2 py-1 rounded text-[11px] font-medium border border-white/10 text-on-dark-soft">
+                        {ROLE_LABELS.visitor}
+                      </span>
+                    )}
                   </div>
                 </td>
                 <td className="px-5 py-3.5 text-xs text-on-dark-soft">

@@ -11,7 +11,7 @@ import { inr } from "@/lib/bi/format";
 import { VIZ } from "@/lib/bi/colors";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Overview" };
+export const metadata: Metadata = { title: "Business Dashboard — Overview" };
 
 const ALL = { channel: null, buyer: null, category: null } as const;
 

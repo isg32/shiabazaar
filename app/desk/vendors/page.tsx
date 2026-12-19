@@ -81,7 +81,7 @@ export default function DeskVendors() {
         </div>
         <button
           onClick={() => setAdding((v) => !v)}
-          className="h-9 px-4 bg-primary text-white text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors"
+          className="h-9 px-4 bg-primary text-on-primary text-sm font-medium rounded-md flex items-center gap-2 hover:bg-primary-active transition-colors"
         >
           {adding ? <X size={14} /> : <Plus size={14} />} {adding ? "Close" : "Add Vendor"}
         </button>
@@ -116,7 +116,7 @@ export default function DeskVendors() {
           <div className="flex justify-end mt-4">
             <button
               onClick={create} disabled={saving}
-              className="h-9 px-5 bg-primary text-white text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
+              className="h-9 px-5 bg-primary text-on-primary text-sm font-medium rounded-md hover:bg-primary-active transition-colors disabled:opacity-50"
             >
               {saving ? "Saving…" : "Create vendor"}
             </button>

@@ -30,7 +30,7 @@ export function toCSV(t: Table): string {
 
 export async function toXLSX(t: Table): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Shia Bazaar dashboard";
+  wb.creator = "Shia Bazaar Business Dashboard";
   const ws = wb.addWorksheet(t.title.replace(/[\\/?*[\]:]/g, "").slice(0, 31) || "Report");
   ws.addRow([t.title]).font = { bold: true, size: 14 };
   ws.addRow([t.subtitle]).font = { color: { argb: "FF6C6A64" } };

@@ -10,7 +10,7 @@ import { inr } from "@/lib/bi/format";
 import type { SearchParams } from "@/lib/bi/filters";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Dashboard — Credit monitoring" };
+export const metadata: Metadata = { title: "Business Dashboard — Credit monitoring" };
 
 const SORTS: [string, string, (a: Account, b: Account) => number][] = [
   ["outstanding", "Highest outstanding", (a, b) => b.balance - a.balance],
