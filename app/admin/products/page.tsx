@@ -35,6 +35,20 @@ export default function AdminProducts() {
   const [loading,  setLoading]  = useState(true);
   const [page,     setPage]     = useState(1);
 
+  const [listing, setListing] = useState<{ hideImageless: boolean; imageless: number } | null>(null);
+  useEffect(() => {
+    fetch("/api/admin/listing").then(r => (r.ok ? r.json() : null)).then(setListing).catch(() => {});
+  }, []);
+
+  async function toggleImageless() {
+    if (!listing) return;
+    const hideImageless = !listing.hideImageless;
+    if (hideImageless && !confirm(`Hide ${listing.imageless} products without a photo from the store?\n\nThey stay in the Sales Desk, and each reappears once it has a photo.`)) return;
+    const res = await fetch("/api/admin/listing", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hideImageless }) });
+    if (!res.ok) { alert("Could not save that setting"); return; }
+    setListing({ ...listing, hideImageless });
+  }
+
   async function openDeleteAll() {
     if (!confirm("This will permanently delete all products except those in past orders.\n\nContinue?")) return;
     const res = await fetch("/api/admin/products/delete-all", {
@@ -128,6 +142,27 @@ export default function AdminProducts() {
           </a>
         </div>
       </div>
+
+      {listing && (
+        <div className="flex items-center justify-between gap-4 mb-5 px-4 py-3 bg-surface-dark-elevated border border-white/8 rounded-xl">
+          <div>
+            <p className="text-sm font-medium text-on-dark">Unlist products without photos</p>
+            <p className="text-xs text-on-dark-soft mt-0.5">
+              {listing.imageless} products have no photo. {listing.hideImageless ? "They are hidden from the store." : "They are currently listed."}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={listing.hideImageless}
+            aria-label="Unlist products without photos"
+            onClick={toggleImageless}
+            className={`w-10 h-5 shrink-0 rounded-full p-0.5 transition-colors ${listing.hideImageless ? "bg-primary" : "bg-white/15"}`}
+          >
+            <span className={`block w-4 h-4 rounded-full bg-on-primary transition-transform ${listing.hideImageless ? "translate-x-5" : ""}`} />
+          </button>
+        </div>
+      )}
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-3 mb-5">

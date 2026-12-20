@@ -1,4 +1,5 @@
 import { db } from "./db";
+import { listedWhere } from "./listing";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import type { Product as DBProduct, ProductImage, ProductVariant, ProductCategory, Category } from "@prisma/client";
@@ -92,11 +93,13 @@ export const getFeaturedProducts = unstable_cache(
   async (limit = 8): Promise<ProductUI[]> => {
     const featured = await db.homepageFeatured.findMany({
       orderBy: { position: "asc" },
+      where: { product: await listedWhere() },
       take: limit,
       include: { product: { include } },
     });
     if (featured.length) return featured.map((f) => toUI(f.product as DBProductFull));
     const products = await db.product.findMany({
+      where: await listedWhere(),
       orderBy: { createdAt: "desc" },
       take: limit,
       include,
@@ -111,6 +114,7 @@ export const getPopularBooks = unstable_cache(
   async (limit = 12): Promise<ProductUI[]> => {
     const rows = await db.homepagePopularBook.findMany({
       orderBy: { position: "asc" },
+      where: { product: await listedWhere() },
       take: limit,
       include: { product: { include } },
     });
@@ -144,6 +148,7 @@ export const getProducts = unstable_cache(
     const { type, limit, orderBy = "newest", categoryId, publisherContains, publisherNotContains } = opts;
     const products = await db.product.findMany({
       where: {
+        ...(await listedWhere()),
         ...(type ? { type: type as DBProduct["type"] } : {}),
         ...(categoryId ? { categories: { some: { categoryId } } } : {}),
         ...(publisherContains ? { publisher: { contains: publisherContains, mode: "insensitive" } } : {}),
@@ -168,6 +173,7 @@ export const searchProducts = unstable_cache(
     if (!q) return getProducts({ limit: 100 });
     const products = await db.product.findMany({
       where: {
+        ...(await listedWhere()),
         OR: [
           { title:       { contains: q, mode: "insensitive" } },
           { author:      { contains: q, mode: "insensitive" } },
@@ -190,7 +196,7 @@ export const getProductsByCategoryId = unstable_cache(
   async (categoryIds: string | string[]): Promise<ProductUI[]> => {
     const ids = Array.isArray(categoryIds) ? categoryIds : [categoryIds];
     const products = await db.product.findMany({
-      where: { categories: { some: { categoryId: { in: ids } } } },
+      where: { ...(await listedWhere()), categories: { some: { categoryId: { in: ids } } } },
       orderBy: { createdAt: "desc" },
       include,
     });
@@ -203,7 +209,7 @@ export const getProductsByCategoryId = unstable_cache(
 export const getRelatedProducts = unstable_cache(
   async (productId: string, type: string, limit = 4): Promise<ProductUI[]> => {
     const products = await db.product.findMany({
-      where: { type: type as DBProduct["type"], NOT: { id: productId } },
+      where: { ...(await listedWhere()), type: type as DBProduct["type"], NOT: { id: productId } },
       take: limit,
       include,
     });
@@ -222,7 +228,7 @@ export const getBanners = unstable_cache(
 );
 
 export const getCategoryCounts = unstable_cache(
-  async () => db.product.groupBy({ by: ["type"], _count: { id: true } }),
+  async () => db.product.groupBy({ by: ["type"], where: await listedWhere(), _count: { id: true } }),
   ["category-counts"],
   { tags: ["products", "homepage"] }
 );

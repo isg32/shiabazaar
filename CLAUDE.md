@@ -397,6 +397,8 @@ Four product types, one unified products table with a `type` discriminator:
 - `stock_movements` — append-only stock audit ledger (every sale/issue/restock/adjustment)
 - `banners` / `popups` — admin-controlled homepage content
 
+**Hidden products:** the admin toggle on `/admin/products` (`business_settings.hideImagelessProducts`) drops photo-less products from storefront *lists*. Every new storefront listing query must spread `await listedWhere()` (`lib/listing.ts`). Product pages, checkout and the Sales Desk don't filter. Staff product selection uses `components/shared/ProductPicker.tsx` (`/api/desk/products/search`, prices in paise).
+
 ### Sales channels & buyer types
 
 `orders.channel` and `orders.buyerType` are two **independent** dimensions — don't conflate them:

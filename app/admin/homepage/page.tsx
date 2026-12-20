@@ -3,12 +3,12 @@
 import { useState, useEffect, useRef } from "react";
 import { Trash2, Plus, Loader2, X, Upload, ImageIcon } from "lucide-react";
 import Image from "next/image";
+import ProductPicker from "@/components/shared/ProductPicker";
 
 type Banner   = { id: string; position: number; title: string; subtitle: string | null; ctaLabel: string; ctaUrl: string; imageUrl: string | null; cloudinaryId: string | null; active: boolean };
 type Popup    = { id: string; title: string; code: string | null; trigger: string; delayMs: number; active: boolean };
 type Featured = { id: string; pinned: boolean; product: { id: string; title: string; type: string; price: number } };
 type PopularBook = { id: string; product: { id: string; title: string; author: string | null; publisher: string | null; price: number } };
-type ProductOption = { id: string; title: string; type: string };
 
 const BLANK_POPUP = { title: "", code: "", trigger: "page_load", delayMs: 3000 };
 
@@ -24,16 +24,13 @@ export default function AdminHomepage() {
   const [featured,  setFeatured]  = useState<Featured[]>([]);
   const [popular,   setPopular]   = useState<PopularBook[]>([]);
   const [popups,    setPopups]    = useState<Popup[]>([]);
-  const [products,  setProducts]  = useState<ProductOption[]>([]);
   const [loading,   setLoading]   = useState(true);
-  const [addPopularId, setAddPopularId] = useState("");
 
   const [uploading,      setUploading]      = useState<Record<number, boolean>>({});
   const [savingSlot,     setSavingSlot]     = useState<number | null>(null);
   const [savedSlot,      setSavedSlot]      = useState<number | null>(null);
   const [showPopupForm,  setShowPopupForm]  = useState(false);
   const [popupForm,      setPopupForm]      = useState(BLANK_POPUP);
-  const [addFeaturedId,  setAddFeaturedId]  = useState("");
   // Which part of the catalogue the featured picker draws from.
   const [featuredKind,   setFeaturedKind]   = useState<"book" | "other">("book");
   const [saving,         setSaving]         = useState(false);
@@ -51,14 +48,12 @@ export default function AdminHomepage() {
       fetch("/api/admin/featured").then(r => r.json()),
       fetch("/api/admin/popular-books").then(r => r.json()),
       fetch("/api/admin/popups").then(r => r.json()),
-      fetch("/api/admin/products").then(r => r.json()),
-    ]).then(([b, f, pop, p, pr]) => {
+    ]).then(([b, f, pop, p]) => {
       const loadedBanners: Banner[] = b.banners ?? [];
       setBanners(loadedBanners);
       setFeatured(f.featured ?? []);
       setPopular(pop.popular ?? []);
       setPopups(p.popups ?? []);
-      setProducts((pr.products ?? []).map((p: { id: string; title: string; type: string }) => ({ id: p.id, title: p.title, type: p.type })));
       // pre-populate text forms from DB for all 4 slots
       const forms: Record<number, SubForm> = {};
       const defaultTitles: Record<number, string> = { 0: "Hero Left", 1: "Sub-banner 1", 2: "Sub-banner 2", 3: "Sub-banner 3" };
@@ -71,11 +66,6 @@ export default function AdminHomepage() {
       setLoading(false);
     });
   }, []);
-
-  // Books vs everything else (gifts, ladies, gents, other), minus what's already featured.
-  const featuredOptions = products.filter(p =>
-    (featuredKind === "book" ? p.type === "book" : p.type !== "book") &&
-    !featured.some(f => f.product.id === p.id));
 
   const bannerAtSlot = (slotIndex: number) => banners.find(b => b.position === slotIndex) ?? null;
 
@@ -176,23 +166,19 @@ export default function AdminHomepage() {
     await fetch(`/api/admin/featured/${id}`, { method: "DELETE" });
     setFeatured(prev => prev.filter(f => f.id !== id));
   }
-  async function addFeatured() {
-    if (!addFeaturedId) return;
+  async function addFeatured(productId: string) {
     setSaving(true);
-    const res = await fetch("/api/admin/featured", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId: addFeaturedId }) });
+    const res = await fetch("/api/admin/featured", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId }) });
     const d = await res.json();
-    if (d.item) setFeatured(prev => [...prev.filter(f => f.product.id !== addFeaturedId), d.item]);
-    setAddFeaturedId("");
+    if (d.item) setFeatured(prev => [...prev.filter(f => f.product.id !== productId), d.item]);
     setSaving(false);
   }
 
-  async function addPopularBook() {
-    if (!addPopularId) return;
+  async function addPopularBook(productId: string) {
     setSaving(true);
-    const res = await fetch("/api/admin/popular-books", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId: addPopularId }) });
+    const res = await fetch("/api/admin/popular-books", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId }) });
     const d = await res.json();
-    if (d.item) setPopular(prev => [...prev.filter(p => p.product.id !== addPopularId), d.item]);
-    setAddPopularId("");
+    if (d.item) setPopular(prev => [...prev.filter(p => p.product.id !== productId), d.item]);
     setSaving(false);
   }
   async function removePopularBook(id: string) {
@@ -314,26 +300,21 @@ export default function AdminHomepage() {
           <div className="flex items-center gap-2">
             <select
               value={featuredKind}
-              onChange={e => { setFeaturedKind(e.target.value as "book" | "other"); setAddFeaturedId(""); }}
+              onChange={e => setFeaturedKind(e.target.value as "book" | "other")}
               aria-label="Product source"
-              className="h-8 px-2 text-xs bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark focus:outline-none focus:border-primary"
+              className="h-10 px-2 text-xs bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark focus:outline-none focus:border-primary"
             >
               <option value="book">Books</option>
               <option value="other">Other products</option>
             </select>
-            <select
-              value={addFeaturedId}
-              onChange={e => setAddFeaturedId(e.target.value)}
-              aria-label="Product to feature"
-              className="h-8 max-w-[16rem] px-2 text-xs bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark focus:outline-none focus:border-primary"
-            >
-              <option value="">{featuredKind === "book" ? "Select book…" : "Select product…"}</option>
-              {featuredOptions.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-            </select>
-            <button onClick={addFeatured} disabled={!addFeaturedId || saving}
-              className="h-8 px-3 text-xs bg-primary text-on-primary rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
-              <Plus size={12} /> Add
-            </button>
+            <ProductPicker
+              type={featuredKind}
+              addedIds={featured.map(f => f.product.id)}
+              onPick={p => addFeatured(p.id)}
+              placeholder={featuredKind === "book" ? "Add a book: name or SKU…" : "Add a product: name or SKU…"}
+              className="w-72"
+            />
+            {saving && <Loader2 size={13} className="animate-spin text-on-dark-soft" />}
           </div>
         </div>
         <div className="bg-surface-dark-elevated border border-white/8 rounded-xl overflow-hidden">
@@ -378,20 +359,13 @@ export default function AdminHomepage() {
             <p className="text-xs text-on-dark-soft mt-0.5">Shown on the homepage above Featured Products.</p>
           </div>
           <div className="flex items-center gap-2">
-            <select
-              value={addPopularId}
-              onChange={e => setAddPopularId(e.target.value)}
-              className="h-8 px-2 text-xs bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark focus:outline-none focus:border-primary"
-            >
-              <option value="">Select a book…</option>
-              {products
-                .filter(p => p.type === "book" && !popular.some(pb => pb.product.id === p.id))
-                .map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-            </select>
-            <button onClick={addPopularBook} disabled={!addPopularId || saving}
-              className="h-8 px-3 text-xs bg-primary text-on-primary rounded-md flex items-center gap-1.5 hover:bg-primary-active transition-colors disabled:opacity-60">
-              <Plus size={12} /> Add
-            </button>
+            <ProductPicker
+              type="book"
+              addedIds={popular.map(p => p.product.id)}
+              onPick={p => addPopularBook(p.id)}
+              placeholder="Add a book: name or SKU…"
+              className="w-72"
+            />
           </div>
         </div>
         <div className="bg-surface-dark-elevated border border-white/8 rounded-xl overflow-hidden">

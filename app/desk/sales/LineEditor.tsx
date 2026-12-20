@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Search, Trash2, Loader2, Plus } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import ProductPicker, { type PickerProduct } from "@/components/shared/ProductPicker";
 
-export type CatalogVariant = { id: string; label: string; stock: number; price?: number };
-export type CatalogProduct = {
-  id: string; title: string; author?: string; price: number; inStock: boolean;
-  variants?: CatalogVariant[];
-};
+export type CatalogVariant = { id: string; label: string; stock: number; price?: number }; // price in rupees
 
 export type SaleLine = {
   key: string;
@@ -36,57 +32,24 @@ export default function LineEditor({
   lines: SaleLine[];
   onChange: (lines: SaleLine[]) => void;
 }) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<CatalogProduct[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [showResults, setShowResults] = useState(false);
-  const searchRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const q = query.trim();
-    if (!q) return;
-    const t = setTimeout(() => {
-      setSearching(true);
-      fetch(`/api/products?q=${encodeURIComponent(q)}`)
-        .then((r) => r.json())
-        .then((d) => { setResults(d.products ?? []); setShowResults(true); })
-        .finally(() => setSearching(false));
-    }, 300);
-    return () => clearTimeout(t);
-  }, [query]);
-
-  useEffect(() => {
-    function onClick(e: MouseEvent) {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) setShowResults(false);
-    }
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, []);
-
-  function onQueryChange(v: string) {
-    setQuery(v);
-    if (!v.trim()) { setResults([]); setShowResults(false); }
-  }
-
-  function addProduct(p: CatalogProduct) {
-    const variants = p.variants ?? [];
-    const firstVariant = variants[0] ?? null;
+  function addProduct(p: PickerProduct) {
+    // Picker prices are paise; sale lines work in rupees.
+    const variants = p.variants.map((v) => ({ ...v, price: v.price != null ? v.price / 100 : undefined }));
+    const first = variants[0] ?? null;
+    const price = first?.price ?? p.price / 100;
     onChange([
       ...lines,
       {
         key: nextLineKey(),
         productId: p.id,
         productTitle: p.title,
-        variantId: firstVariant?.id ?? null,
+        variantId: first?.id ?? null,
         variants,
         qty: 1,
-        mrp: firstVariant?.price ?? p.price,
-        unitPrice: firstVariant?.price ?? p.price,
+        mrp: price,
+        unitPrice: price,
       },
     ]);
-    setQuery("");
-    setResults([]);
-    setShowResults(false);
   }
 
   function updateLine(key: string, patch: Partial<SaleLine>) {
@@ -108,34 +71,7 @@ export default function LineEditor({
 
   return (
     <>
-      <div ref={searchRef} className="relative mb-5">
-        <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-on-dark-soft" />
-        <input
-          value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
-          onFocus={() => results.length && setShowResults(true)}
-          placeholder="Search products to add…"
-          className="w-full h-10 pl-9 pr-8 text-sm bg-surface-dark-elevated border border-white/10 rounded-md text-on-dark placeholder:text-on-dark-soft focus:outline-none focus:border-primary"
-        />
-        {searching && <Loader2 size={13} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-on-dark-soft" />}
-        {showResults && results.length > 0 && (
-          <div className="absolute z-20 mt-1 w-full max-h-72 overflow-y-auto bg-surface-dark-elevated border border-white/10 rounded-md shadow-lg">
-            {results.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => addProduct(p)}
-                className="w-full flex items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-white/5 transition-colors"
-              >
-                <span className="text-on-dark truncate">{p.title}</span>
-                <span className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs text-on-dark-soft">₹{p.price}</span>
-                  <Plus size={12} className="text-primary" />
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      <ProductPicker onPick={addProduct} placeholder="Add a product: name or SKU…" className="mb-5" />
 
       <div className="bg-surface-dark-elevated rounded-xl border border-white/8 overflow-hidden mb-4">
         {lines.length === 0 ? (

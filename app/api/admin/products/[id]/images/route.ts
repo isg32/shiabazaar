@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin-guard";
 import { deleteAsset } from "@/lib/cloudinary";
@@ -18,6 +19,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     data: { productId: id, url, cloudinaryId, isCover, alt },
   });
 
+  revalidateTag("products", "max");
+  revalidateTag("homepage", "max");
   return NextResponse.json({ image }, { status: 201 });
 }
 
@@ -32,6 +35,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     await db.productImage.updateMany({ where: { productId: id }, data: { isCover: false } });
   }
   const image = await db.productImage.update({ where: { id: imageId }, data: { isCover } });
+  revalidateTag("products", "max");
+  revalidateTag("homepage", "max");
   return NextResponse.json({ image });
 }
 
@@ -50,5 +55,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   await deleteAsset(image.cloudinaryId).catch(() => {});
   await db.productImage.delete({ where: { id: imageId } });
 
+  revalidateTag("products", "max");
+  revalidateTag("homepage", "max");
   return NextResponse.json({ deleted: true });
 }

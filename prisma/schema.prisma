@@ -350,6 +350,7 @@ model BusinessSettings {
   inactiveDays       Int      @default(90) // no purchase for this long → inactive customer/school/vendor
   unusualDiscountPct Int      @default(20) // a bill discounted at least this much (vs MRP) is flagged on the alerts page
   updatedAt          DateTime @updatedAt
+  hideImagelessProducts Boolean @default(false) // hide products with no photo from storefront lists
 
   @@map("business_settings")
 }

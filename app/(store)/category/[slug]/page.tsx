@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { listedWhere } from "@/lib/listing";
 import { notFound } from "next/navigation";
 import { getProducts, getProductsByCategoryId, toUI, toCard, include } from "@/lib/queries";
 import { CollectionView } from "@/components/shared/CollectionView";
@@ -33,7 +34,7 @@ export default async function CategoryPage({ params }: Props) {
   // Tazeem Publication — direct DB query, bypasses unstable_cache
   if (slug === "tazeem-publication") {
     const rows = await db.product.findMany({
-      where: { type: "book", publisher: "Tazeem Publication" },
+      where: { ...(await listedWhere()), type: "book", publisher: "Tazeem Publication" },
       orderBy: { createdAt: "desc" },
       take: 500,
       include,
@@ -50,7 +51,7 @@ export default async function CategoryPage({ params }: Props) {
   // Other Publications — direct DB query, bypasses unstable_cache
   if (slug === "other-publications") {
     const rows = await db.product.findMany({
-      where: { type: "book", NOT: { publisher: "Tazeem Publication" } },
+      where: { ...(await listedWhere()), type: "book", NOT: { publisher: "Tazeem Publication" } },
       orderBy: { createdAt: "desc" },
       take: 500,
       include,
